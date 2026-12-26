@@ -1,7 +1,7 @@
 # Sessionbus
 
 Use the native `sessionbus` tool with exactly `{action, arguments}`. Its action
-enum is `list`, `send`, `spawn`, `describe`, `trace`, `run`, `start`, `wait`,
+enum is `list`, `send`, `spawn`, `describe`, `models`, `trace`, `run`, `start`, `wait`,
 `status`, `interrupt`, `close`, `forget`, `ack`, `transfer.offer`,
 `transfer.request`, `transfer.accept`, `transfer.cancel`, and `transfer.status`.
 Follow the advertised schema. Do not invent convenience methods, use a shell substitute, or switch to
@@ -67,6 +67,10 @@ is an ordinary peer message under the recipient's admission policy; its delivery
 does not prove collection, and a missing pointer does not prove failure.
 
 ## Choose independent lane policies
+
+Use the Sessionbus `models` action with `product` and optional `host`
+to get the model IDs for a fresh lane. If the returned state is `available`,
+pass a returned ID unchanged as `open.model` when spawning on that host.
 
 Fresh lanes default to `persistent:false` and `auto_close_ms:60000`.
 Persistence controls owner-exit cleanup. Auto-close starts after a native

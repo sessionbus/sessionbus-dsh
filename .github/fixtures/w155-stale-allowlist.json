@@ -652,36 +652,8 @@
   },
   {
     "path": "plugin.test.cjs",
-    "line": 188,
-    "text": "test(\"W-154 registered tool and skill bytes stay pinned to the reviewed 0.1.6 declaration\", async () => {",
-    "class": "b",
-    "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."
-  },
-  {
-    "path": "plugin.test.cjs",
-    "line": 189,
-    "text": "  const { prefix } = JSON.parse(fs.readFileSync(path.join(__dirname, \".github/fixtures/model-prefix-0.1.6.json\"), \"utf8\"));",
-    "class": "b",
-    "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."
-  },
-  {
-    "path": "plugin.test.cjs",
     "line": 190,
     "text": "  for (const product of [\"dsh\", \"dashi\", \"sessionbus-dsh\"]) {",
-    "class": "b",
-    "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."
-  },
-  {
-    "path": "plugin.test.cjs",
-    "line": 206,
-    "text": "        assert.equal(Buffer.byteLength(bytes), prefix[name].bytes, name + \": reviewed 0.1.6 model-prefix length changed\");",
-    "class": "b",
-    "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."
-  },
-  {
-    "path": "plugin.test.cjs",
-    "line": 208,
-    "text": "          name + \": reviewed 0.1.6 model-prefix bytes changed; review deliberately, never refresh this golden silently\");",
     "class": "b",
     "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."
   },

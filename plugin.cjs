@@ -176,6 +176,22 @@ class NativeSession {
     this.removeEvents = ctx.on("session/event", (session, event) => this.event(session, event), { global: true });
   }
 
+  async models(signal) {
+    const llm = this.ctx.get?.("llm");
+    if (typeof llm?.listProviders !== "function" || typeof llm?.listModels !== "function") return undefined;
+    const selectors = new Set();
+    for (const { id: provider } of llm.listProviders()) {
+      signal.throwIfAborted();
+      if (!text(provider) || provider.includes("/")) throw new Error("invalid DSH provider");
+      for (const model of await llm.listModels(provider)) {
+        signal.throwIfAborted();
+        if (!text(model?.id)) throw new Error("invalid DSH model");
+        selectors.add(`${provider}/${model.id}`);
+      }
+    }
+    return [...selectors];
+  }
+
   async open(request, signal) {
     const options = request.open || {};
     if (options.arguments?.length) throw new Error("open.arguments are not supported by DSH");
@@ -652,6 +668,7 @@ function createRuntime(ctx, config, dependencies, prepared) {
       launchToken = undefined;
       worker = dependencies.serveWorker({
         hello: () => ({ product: values.product, version, supports_message_run: true, supported_open_fields: ["cwd", "permission_mode", "model", "reasoning_effort"], extra_arguments: [] }),
+        models: (cancel) => native.models(cancel),
         open: async (cancel, request) => {
           try { return await native.open(request, cancel); }
           catch (error) { if (!cancel?.aborted) refusedOpen = true; throw error; }
