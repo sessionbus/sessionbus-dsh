@@ -1021,14 +1021,16 @@ test("W-146 socket errors from disposed and superseded roots are not logged", as
   } finally { fs.rmSync(directory, { recursive: true, force: true }); }
 });
 
-test("kit preserves spawn policy.trace through peer and lane callers", { timeout: 10000 }, async () => {
+test("kit serves models and preserves spawn policy.trace through peer and lane callers", { timeout: 10000 }, async () => {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), "sessionbus-dsh-trace-"));
   const socket = path.join(directory, "bus.sock");
   const result = {
     session_id: "spawned-session",
     policy: { persistent: false, auto_close_ms: 60000, notify: false, trace: "content" },
   };
-  const hellos = [], spawns = [], streams = new Set(), laneOpened = deferred();
+  const query = { product: "dashi", host: "model-host" };
+  const catalog = { ...query, state: "available", models: ["native/selected"] };
+  const hellos = [], queries = [], spawns = [], streams = new Set(), laneOpened = deferred();
   const server = net.createServer((stream) => {
     streams.add(stream);
     stream.on("close", () => streams.delete(stream));
@@ -1042,10 +1044,13 @@ test("kit preserves spawn policy.trace through peer and lane callers", { timeout
         buffer = buffer.slice(newline + 1);
         if (frame.method === "session.hello") {
           hellos.push(frame.params);
-          stream.write(`${JSON.stringify({ jsonrpc: "2.0", id: frame.id, result: {} })}\n`);
+          stream.write(`${JSON.stringify({ jsonrpc: "2.0", id: frame.id, result: { capabilities: ["lane-models/1"] } })}\n`);
           if (frame.params.launch_token) stream.write(`${JSON.stringify({ jsonrpc: "2.0", id: 100, method: "session.open", params: { name: "trace-worker@fake", groups: [], open: {} } })}\n`);
         } else if (frame.id === 100 && frame.result?.session_id) {
           laneOpened.resolve(frame.result);
+        } else if (frame.method === "lane.models") {
+          queries.push(frame.params);
+          stream.write(`${JSON.stringify({ jsonrpc: "2.0", id: frame.id, result: catalog })}\n`);
         } else if (frame.method === "lane.spawn") {
           spawns.push(frame.params);
           stream.write(`${JSON.stringify({ jsonrpc: "2.0", id: frame.id, result })}\n`);
@@ -1066,11 +1071,13 @@ test("kit preserves spawn policy.trace through peer and lane callers", { timeout
       runtimes.push(runtime);
       ctx.ready();
       if (mode === "peer") await runtime.peers.get(native).peer.ready; else await laneOpened.promise;
+      assert.deepEqual(await ctx.tool.execute({ action: "models", arguments: query }, { agent: native }), catalog);
       assert.deepEqual(await ctx.tool.execute({ action: "spawn", arguments: { product: "dashi", name: "trace-child", open: {} } }, { agent: native }), result);
       runtime.close();
       if (mode === "lane") await runtime.workerExit;
     }
     assert.deepEqual(hellos.map((hello) => Object.hasOwn(hello, "launch_token")), [false, true]);
+    assert.deepEqual(queries, Array(2).fill(query));
     assert.deepEqual(spawns, Array(2).fill({ product: "dashi", name: "trace-child", open: {} }));
   } finally {
     for (const runtime of runtimes) runtime.close();
