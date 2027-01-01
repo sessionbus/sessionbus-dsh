@@ -284,6 +284,12 @@ Source: `dsh-agent-loop@0.2.2-rc.3/lib/index.js:103-110,683,712-714,759-761`;
 Liveshare: `dsh-experimental-liveshare@0.2.2-rc.3/lib/index.js:8136-8153`;
 goal exception: `dsh-goal-round-driver@0.2.2-rc.3/lib/index.js:100-105,307-315,346-350`.
 
+The native loop in DSH `0.4.0-rc.2` still dropped a claimed message when a
+pre-step hook explicitly rejected the step. The same fixture retained one
+pending copy when the hook threw or the user-cancel path kept the inbox.
+In all three cases no step started and no message reached the model. This
+check used the published AgentLoop and its test harness with no provider call.
+
 ## Per-session groups
 
 In the web UI, dashi, or the dsh CLI, `/sessionbus-groups` shows this root's declared groups,
