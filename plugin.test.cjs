@@ -10,7 +10,7 @@ const Module = require("node:module");
 const { createHash } = require("node:crypto");
 const { format } = require("node:util");
 const { connectPeer, serveWorker } = require("@sessionbus/kit");
-const { ACTIONS, activate, apply, createRuntime, inject, settings, terminal } = require("./plugin.cjs");
+const { ACTIONS, NativeSession, activate, apply, createRuntime, inject, settings, terminal } = require("./plugin.cjs");
 const packageVersion = JSON.parse(fs.readFileSync(path.join(__dirname, "package.json"), "utf8")).version;
 
 function deferred() {
@@ -185,8 +185,8 @@ test("a row without product fails once with the installer fix", () => {
   assert.equal(ctx.tool, undefined);
 });
 
-test("W-154 registered tool and skill bytes stay pinned to the reviewed 0.1.6 declaration", async () => {
-  const { prefix } = JSON.parse(fs.readFileSync(path.join(__dirname, ".github/fixtures/model-prefix-0.1.6.json"), "utf8"));
+test("W-154 registered tool and skill bytes stay pinned to the reviewed model-discovery declaration", async () => {
+  const { prefix } = JSON.parse(fs.readFileSync(path.join(__dirname, ".github/fixtures/model-prefix-models.json"), "utf8"));
   for (const product of ["dsh", "dashi", "sessionbus-dsh"]) {
     const ctx = new Context(), root = agent(ctx, "prefix-" + product), deps = dependencies(ctx);
     let rawTool;
@@ -203,9 +203,9 @@ test("W-154 registered tool and skill bytes stay pinned to the reviewed 0.1.6 de
         skill: JSON.stringify(ctx.registeredSkills.get("sessionbus")),
         skillText: ctx.registeredSkills.get("sessionbus").content,
       })) {
-        assert.equal(Buffer.byteLength(bytes), prefix[name].bytes, name + ": reviewed 0.1.6 model-prefix length changed");
+        assert.equal(Buffer.byteLength(bytes), prefix[name].bytes, name + ": reviewed model-discovery prefix length changed");
         assert.equal(createHash("sha256").update(bytes).digest("hex"), prefix[name].sha256,
-          name + ": reviewed 0.1.6 model-prefix bytes changed; review deliberately, never refresh this golden silently");
+          name + ": reviewed model-discovery prefix bytes changed; review deliberately, never refresh this golden silently");
       }
     };
     try {
@@ -827,8 +827,8 @@ test("peer SESSIONBUS_GROUPS is a configuration proof against a fake daemon", as
     assert.deepEqual(deps.errors, []);
     await hello;
     assert.deepEqual(hellos, [
-      { protocol: 1, product: "dsh", session_id: root.id, groups: ["alpha", "beta"], info: { cwd: "/workspace", model: "provider/default", sessionbus_availability: 1, sessionbus_policy: 1, sessionbus_transfer: 1, sessionbus_unknown_transfer: 1 } },
-      { protocol: 1, product: "dsh", session_id: root.id, name: "Renamed", groups: ["alpha", "beta"], info: { cwd: "/workspace", model: "provider/default", sessionbus_availability: 1, sessionbus_policy: 1, sessionbus_transfer: 1, sessionbus_unknown_transfer: 1 } },
+      { protocol: 1, product: "dsh", session_id: root.id, groups: ["alpha", "beta"], info: { cwd: "/workspace", model: "provider/default", sessionbus_availability: 1, sessionbus_policy: 1, sessionbus_lane_models: 1, sessionbus_transfer: 1, sessionbus_unknown_transfer: 1 } },
+      { protocol: 1, product: "dsh", session_id: root.id, name: "Renamed", groups: ["alpha", "beta"], info: { cwd: "/workspace", model: "provider/default", sessionbus_availability: 1, sessionbus_policy: 1, sessionbus_lane_models: 1, sessionbus_transfer: 1, sessionbus_unknown_transfer: 1 } },
     ]);
   } finally {
     runtime.close();
@@ -1021,14 +1021,16 @@ test("W-146 socket errors from disposed and superseded roots are not logged", as
   } finally { fs.rmSync(directory, { recursive: true, force: true }); }
 });
 
-test("kit preserves spawn policy.trace through peer and lane callers", { timeout: 10000 }, async () => {
+test("kit serves models and preserves spawn policy.trace through peer and lane callers", { timeout: 10000 }, async () => {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), "sessionbus-dsh-trace-"));
   const socket = path.join(directory, "bus.sock");
   const result = {
     session_id: "spawned-session",
     policy: { persistent: false, auto_close_ms: 60000, notify: false, trace: "content" },
   };
-  const hellos = [], spawns = [], streams = new Set(), laneOpened = deferred();
+  const query = { product: "dashi", host: "model-host" };
+  const catalog = { ...query, state: "available", models: ["native/selected"] };
+  const hellos = [], queries = [], spawns = [], streams = new Set(), laneOpened = deferred();
   const server = net.createServer((stream) => {
     streams.add(stream);
     stream.on("close", () => streams.delete(stream));
@@ -1042,10 +1044,13 @@ test("kit preserves spawn policy.trace through peer and lane callers", { timeout
         buffer = buffer.slice(newline + 1);
         if (frame.method === "session.hello") {
           hellos.push(frame.params);
-          stream.write(`${JSON.stringify({ jsonrpc: "2.0", id: frame.id, result: {} })}\n`);
+          stream.write(`${JSON.stringify({ jsonrpc: "2.0", id: frame.id, result: { capabilities: ["lane-models/1"] } })}\n`);
           if (frame.params.launch_token) stream.write(`${JSON.stringify({ jsonrpc: "2.0", id: 100, method: "session.open", params: { name: "trace-worker@fake", groups: [], open: {} } })}\n`);
         } else if (frame.id === 100 && frame.result?.session_id) {
           laneOpened.resolve(frame.result);
+        } else if (frame.method === "lane.models") {
+          queries.push(frame.params);
+          stream.write(`${JSON.stringify({ jsonrpc: "2.0", id: frame.id, result: catalog })}\n`);
         } else if (frame.method === "lane.spawn") {
           spawns.push(frame.params);
           stream.write(`${JSON.stringify({ jsonrpc: "2.0", id: frame.id, result })}\n`);
@@ -1066,11 +1071,13 @@ test("kit preserves spawn policy.trace through peer and lane callers", { timeout
       runtimes.push(runtime);
       ctx.ready();
       if (mode === "peer") await runtime.peers.get(native).peer.ready; else await laneOpened.promise;
+      assert.deepEqual(await ctx.tool.execute({ action: "models", arguments: query }, { agent: native }), catalog);
       assert.deepEqual(await ctx.tool.execute({ action: "spawn", arguments: { product: "dashi", name: "trace-child", open: {} } }, { agent: native }), result);
       runtime.close();
       if (mode === "lane") await runtime.workerExit;
     }
     assert.deepEqual(hellos.map((hello) => Object.hasOwn(hello, "launch_token")), [false, true]);
+    assert.deepEqual(queries, Array(2).fill(query));
     assert.deepEqual(spawns, Array(2).fill({ product: "dashi", name: "trace-child", open: {} }));
   } finally {
     for (const runtime of runtimes) runtime.close();
@@ -2498,7 +2505,7 @@ test("stub tool adapter preserves the frozen fields and root-false carry", () =>
   createRuntime(ctx, { product: "dashi" }, dependencies(ctx));
   const frozen = require("./sessionbus-tool.json");
   assert.deepEqual(ACTIONS, require("@sessionbus/kit").ACTIONS);
-  assert.equal(ACTIONS.length, 18);
+  assert.equal(ACTIONS.length, 19);
   assert.equal(ctx.tool.description, frozen.description);
   // Identity-stub shape only; prove-mode-controller.mjs checks the real compiled root.
   assert.deepEqual(ctx.tool.parameters, {
@@ -2717,4 +2724,27 @@ test("deferred admission firing after activation disposal reads no context or na
     assert.equal(JSON.stringify(observed), before);
     if (mode === "lane") await runtime.workerExit;
   }
+});
+
+test("lane model discovery uses the mounted provider catalog without opening a session", async () => {
+  const calls = [];
+  const ctx = {
+    on: () => () => {},
+    get: (name) => {
+      assert.equal(name, "llm");
+      return {
+        listProviders: () => [{ id: "local" }, { id: "remote" }],
+        listModels: async (id) => {
+          calls.push(id);
+          return id === "local" ? [{ id: "model" }, { id: "model" }] : [{ id: "wide/model" }];
+        },
+      };
+    },
+  };
+  const native = new NativeSession(ctx);
+  const controller = new AbortController();
+  assert.deepEqual(await native.models(controller.signal), ["local/model", "remote/wide/model"]);
+  assert.deepEqual(calls, ["local", "remote"]);
+  controller.abort();
+  await assert.rejects(native.models(controller.signal), { name: "AbortError" });
 });

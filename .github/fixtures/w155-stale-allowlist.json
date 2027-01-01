@@ -165,28 +165,21 @@
     "line": 15,
     "text": "const { renderToolsSdk, renderToolsSdkPy } = await import(pathToFileURL(native.resolve('@deepseek-ai/dsh-tool-executor-ptc')));",
     "class": "b",
-    "reason": "Unchanged historical declaration/skill fixture or supported synthetic product label; actual renderer import and rc.3 pin are current."
+    "reason": "Current rc.3 native renderer import for the pinned model-discovery projections."
   },
   {
     "path": ".github/scripts/prove-mode-controller.mjs",
-    "line": 64,
-    "text": "  const { prefix } = JSON.parse(fs.readFileSync(new URL('../fixtures/model-prefix-0.1.6.json', import.meta.url)));",
-    "class": "b",
-    "reason": "Unchanged historical declaration/skill fixture or supported synthetic product label; actual renderer import and rc.3 pin are current."
-  },
-  {
-    "path": ".github/scripts/prove-mode-controller.mjs",
-    "line": 70,
+    "line": 69,
     "text": "  for (const product of ['dsh', 'dashi', 'sessionbus-dsh']) {",
     "class": "b",
-    "reason": "Unchanged historical declaration/skill fixture or supported synthetic product label; actual renderer import and rc.3 pin are current."
+    "reason": "Supported synthetic product label in the current rc.3 projection proof."
   },
   {
     "path": ".github/scripts/prove-mode-controller.mjs",
-    "line": 90,
+    "line": 89,
     "text": "        typescript: renderToolsSdk(sdk), python: renderToolsSdkPy(sdk),",
     "class": "b",
-    "reason": "Unchanged historical declaration/skill fixture or supported synthetic product label; actual renderer import and rc.3 pin are current."
+    "reason": "Current rc.3 TypeScript and Python renderer calls."
   },
   {
     "path": ".github/scripts/prove-native-row-conflicts.mjs",
@@ -652,36 +645,8 @@
   },
   {
     "path": "plugin.test.cjs",
-    "line": 188,
-    "text": "test(\"W-154 registered tool and skill bytes stay pinned to the reviewed 0.1.6 declaration\", async () => {",
-    "class": "b",
-    "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."
-  },
-  {
-    "path": "plugin.test.cjs",
-    "line": 189,
-    "text": "  const { prefix } = JSON.parse(fs.readFileSync(path.join(__dirname, \".github/fixtures/model-prefix-0.1.6.json\"), \"utf8\"));",
-    "class": "b",
-    "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."
-  },
-  {
-    "path": "plugin.test.cjs",
     "line": 190,
     "text": "  for (const product of [\"dsh\", \"dashi\", \"sessionbus-dsh\"]) {",
-    "class": "b",
-    "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."
-  },
-  {
-    "path": "plugin.test.cjs",
-    "line": 206,
-    "text": "        assert.equal(Buffer.byteLength(bytes), prefix[name].bytes, name + \": reviewed 0.1.6 model-prefix length changed\");",
-    "class": "b",
-    "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."
-  },
-  {
-    "path": "plugin.test.cjs",
-    "line": 208,
-    "text": "          name + \": reviewed 0.1.6 model-prefix bytes changed; review deliberately, never refresh this golden silently\");",
     "class": "b",
     "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."
   },
@@ -890,203 +855,210 @@
   },
   {
     "path": "plugin.test.cjs",
-    "line": 1065,
+    "line": 1031,
+    "text": "  const query = { product: \"dashi\", host: \"model-host\" };",
+    "class": "b",
+    "reason": "Dashi is a current Sessionbus product selector in the host catalog query fixture."
+  },
+  {
+    "path": "plugin.test.cjs",
+    "line": 1070,
     "text": "      const runtime = createRuntime(ctx, { product: mode === \"peer\" ? \"dashi\" : \"sessionbus-dsh\" }, deps);",
     "class": "b",
     "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."
   },
   {
     "path": "plugin.test.cjs",
-    "line": 1069,
+    "line": 1075,
     "text": "      assert.deepEqual(await ctx.tool.execute({ action: \"spawn\", arguments: { product: \"dashi\", name: \"trace-child\", open: {} } }, { agent: native }), result);",
     "class": "b",
     "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."
   },
   {
     "path": "plugin.test.cjs",
-    "line": 1074,
+    "line": 1081,
     "text": "    assert.deepEqual(spawns, Array(2).fill({ product: \"dashi\", name: \"trace-child\", open: {} }));",
     "class": "b",
     "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."
   },
   {
     "path": "plugin.test.cjs",
-    "line": 1700,
+    "line": 1707,
     "text": "  const runtime = createRuntime(ctx, { product: \"dashi\" }, deps);",
     "class": "b",
     "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."
   },
   {
     "path": "plugin.test.cjs",
-    "line": 1720,
+    "line": 1727,
     "text": "  const runtime = createRuntime(ctx, { product: \"dashi\" }, deps);",
     "class": "b",
     "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."
   },
   {
     "path": "plugin.test.cjs",
-    "line": 1745,
+    "line": 1752,
     "text": "  const runtime = createRuntime(ctx, { product: \"dashi\" }, deps);",
     "class": "b",
     "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."
   },
   {
     "path": "plugin.test.cjs",
-    "line": 1754,
+    "line": 1761,
     "text": "    from: { session_id: \"child@host\", name: \"Child\", product: \"dashi\", groups: [\"team\"] },",
     "class": "b",
     "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."
   },
   {
     "path": "plugin.test.cjs",
-    "line": 1776,
+    "line": 1783,
     "text": "  const runtime = createRuntime(ctx, { product: \"dashi\" }, deps);",
     "class": "b",
     "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."
   },
   {
     "path": "plugin.test.cjs",
-    "line": 1806,
+    "line": 1813,
     "text": "  const runtime = createRuntime(ctx, { product: \"dashi\" }, deps);",
     "class": "b",
     "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."
   },
   {
     "path": "plugin.test.cjs",
-    "line": 1826,
+    "line": 1833,
     "text": "  const runtime = createRuntime(ctx, { product: \"dashi\" }, deps);",
     "class": "b",
     "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."
   },
   {
     "path": "plugin.test.cjs",
-    "line": 1846,
+    "line": 1853,
     "text": "  const runtime = createRuntime(ctx, { product: \"dashi\" }, deps);",
     "class": "b",
     "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."
   },
   {
     "path": "plugin.test.cjs",
-    "line": 2089,
+    "line": 2096,
     "text": "test(\"candidate retains the kit scheduling contract even before map adoption\", async () => {",
     "class": "b",
     "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."
   },
   {
     "path": "plugin.test.cjs",
-    "line": 2091,
+    "line": 2098,
     "text": "  const scheduled = [], connect = deps.connectPeer;",
     "class": "b",
     "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."
   },
   {
     "path": "plugin.test.cjs",
-    "line": 2092,
+    "line": 2099,
     "text": "  deps.schedule = (call, delay) => { scheduled.push(delay); call(); };",
     "class": "b",
     "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."
   },
   {
     "path": "plugin.test.cjs",
-    "line": 2097,
+    "line": 2104,
     "text": "    assert.equal(args[3].schedule, deps.schedule);",
     "class": "b",
     "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."
   },
   {
     "path": "plugin.test.cjs",
-    "line": 2098,
+    "line": 2105,
     "text": "    args[3].schedule(() => { resumed++; }, 2000);",
     "class": "b",
     "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."
   },
   {
     "path": "plugin.test.cjs",
-    "line": 2104,
+    "line": 2111,
     "text": "  assert.deepEqual(scheduled, [2000]);",
     "class": "b",
     "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."
   },
   {
     "path": "plugin.test.cjs",
-    "line": 2333,
+    "line": 2340,
     "text": "  const runtime = createRuntime(ctx, { product: \"dashi\" }, deps);",
     "class": "b",
     "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."
   },
   {
     "path": "plugin.test.cjs",
-    "line": 2352,
+    "line": 2359,
     "text": "  assert.deepEqual(deps.peers[0].identity, { product: \"dashi\", session_id: one.id, name: \"Original\", groups: [\"team\"], info: { cwd: \"/workspace\", model: \"provider/default\" } });",
     "class": "b",
     "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."
   },
   {
     "path": "plugin.test.cjs",
-    "line": 2427,
+    "line": 2434,
     "text": "  const runtime = createRuntime(ctx, { product: \"dashi\" }, deps);",
     "class": "b",
     "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."
   },
   {
     "path": "plugin.test.cjs",
-    "line": 2439,
+    "line": 2446,
     "text": "    product: \"dashi\", session_id: \"session-authoritative\", name: \"Bound\", groups: [\"team\"], info: { cwd: \"/workspace\", model: \"provider/default\" },",
     "class": "b",
     "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."
   },
   {
     "path": "plugin.test.cjs",
-    "line": 2448,
+    "line": 2455,
     "text": "  createRuntime(ctx, { product: \"dashi\" }, first);",
     "class": "b",
     "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."
   },
   {
     "path": "plugin.test.cjs",
-    "line": 2457,
+    "line": 2464,
     "text": "  const runtime = createRuntime(ctx, { product: \"dashi\" }, second);",
     "class": "b",
     "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."
   },
   {
     "path": "plugin.test.cjs",
-    "line": 2483,
+    "line": 2490,
     "text": "  const runtime = createRuntime(ctx, { product: \"dashi\" }, deps);",
     "class": "b",
     "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."
   },
   {
     "path": "plugin.test.cjs",
-    "line": 2498,
+    "line": 2505,
     "text": "  createRuntime(ctx, { product: \"dashi\" }, dependencies(ctx));",
     "class": "b",
     "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."
   },
   {
     "path": "plugin.test.cjs",
-    "line": 2513,
+    "line": 2520,
     "text": "  createRuntime(ctx, { product: \"dashi\" }, dependencies(ctx));",
     "class": "b",
     "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."
   },
   {
     "path": "plugin.test.cjs",
-    "line": 2535,
+    "line": 2542,
     "text": "  assert.throws(() => createRuntime(ctx, { product: \"dashi\" }, dependencies(ctx)),",
     "class": "b",
     "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."
   },
   {
     "path": "plugin.test.cjs",
-    "line": 2591,
+    "line": 2598,
     "text": "      const runtime = createRuntime(ctx, { product: \"dashi\" }, deps);",
     "class": "b",
     "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."
   },
   {
     "path": "plugin.test.cjs",
-    "line": 2603,
+    "line": 2610,
     "text": "      [\"spawn\", { product: \"dashi\", name: \"worker\", extra_groups: [\"team\"], persistent: true, notify: false, notify_target: \"owner\", auto_close_ms: 0, trace: \"events\", open: { cwd: \"/workspace\", permission_mode: \"ask\", model: \"model\", reasoning_effort: \"high\", arguments: [\"--flag\"] } }],",
     "class": "b",
     "reason": "Synthetic product/envelope contract, historical byte golden, removed-root-API throwing trap, or injected JS reconnect clock; not a retired native API call."

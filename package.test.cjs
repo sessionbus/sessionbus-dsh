@@ -13,14 +13,14 @@ test("W-154 ships the byte-exact frozen common declaration", () => {
   const { createHash } = require("node:crypto");
   const bytes = fs.readFileSync(path.join(__dirname, "sessionbus-tool.json"));
   const pinned = value => {
-    assert.equal(value.length, 7694);
-    assert.equal(createHash("sha256").update(value).digest("hex"), "16430e214e8808ff7d9fbac30ef422f607c965903d14e7b4812a3e6b108209da");
+    assert.equal(value.length, 7842);
+    assert.equal(createHash("sha256").update(value).digest("hex"), "a4934c79cffd89e7962450d596959f429486a958bded3d26141b666d94e75f3c");
   };
   pinned(bytes);
   assert.ok(packageManifest.files.includes("sessionbus-tool.json"));
   const declaration = JSON.parse(bytes);
   assert.deepEqual(declaration.inputSchema.properties.action.enum, require("@sessionbus/kit").ACTIONS);
-  assert.equal(declaration.inputSchema.properties.action.enum.length, 18);
+  assert.equal(declaration.inputSchema.properties.action.enum.length, 19);
   pinned(Buffer.from(JSON.stringify(declaration) + "\n"));
   for (const edit of [value => { delete value.inputSchema.properties.arguments.properties.source; },
     value => { value.inputSchema.properties.action.enum.pop(); }, value => { delete value.inputSchema.additionalProperties; }]) {
@@ -46,7 +46,7 @@ test("W-155 deliberate rc.3 re-baseline pins every projection and refuses any ot
   const baseline = source.split('\n').find(line => line.includes('assert.equal(toolsVersion, renderer.dshTools'));
   assert.ok(baseline);
   const refuse = new Function('assert', 'toolsVersion', 'renderer', baseline);
-  const renderer = JSON.parse(fs.readFileSync(path.join(__dirname, '.github/fixtures/model-renderer-0.2.0.json')));
+  const renderer = JSON.parse(fs.readFileSync(path.join(__dirname, '.github/fixtures/model-prefix-models.json')));
   assert.equal(renderer.dshTools, '0.2.2-rc.3');
   refuse(assert, renderer.dshTools, renderer);
   for (const version of ['0.2.1-alpha.3', '0.2.1-rc.2', '0.2.2-rc.2', '0.2.2-rc.4']) {
