@@ -5,7 +5,7 @@ Source and issue tracking live in
 [sessionbus/sessionbus-dsh](https://github.com/sessionbus/sessionbus-dsh), and
 daemon releases come from
 [sessionbus/sessionbus](https://github.com/sessionbus/sessionbus/releases).
-It depends on the exact `@sessionbus/kit` version `0.5.16`.
+It depends on the exact `@sessionbus/kit` version `0.5.17`.
 The installer reads configuration with `js-yaml@4.3.2`; it never executes
 `!!js` expressions or rewrites unrelated configuration.
 Version 0.2.0 requires DeepSeek Harness `0.2.2-rc.3` or later and Node `>=24.9.0`;
