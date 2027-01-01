@@ -1,8 +1,30 @@
 {
+  "dshTools": "0.2.2-rc.3",
+  "producer": "@deepseek-ai/dsh-tool-executor-ptc@0.2.2-rc.3",
   "prefix": {
     "rawTool": {
       "bytes": 7860,
       "sha256": "916008020fab6319c723c45f26433a9e18552ef10aba9aa52ee023d40ff4fd89"
+    },
+    "registeredTool": {
+      "bytes": 7922,
+      "sha256": "c673f6995b90351cc0c21a1df806839b7bd709ffb2c50fea8d976ae8c3eb1560"
+    },
+    "nativeTools": {
+      "bytes": 7842,
+      "sha256": "5a03db4d577b2718c3b5c246ac6003cf5269669c3010f08a91d1bdf57704db41"
+    },
+    "sdkTools": {
+      "bytes": 7913,
+      "sha256": "06e9555b8b89042d9d69bfbea213cf9ca7ca36e14b38c1cfc6b6ee675bcf0a68"
+    },
+    "typescript": {
+      "bytes": 9225,
+      "sha256": "be4038c34fb7ef145301df336b0510bd8730fda0bad06f4e11a066ea92e722a2"
+    },
+    "python": {
+      "bytes": 9471,
+      "sha256": "cdc128967bab1de28a54f32a83539668c56e9ab33ff39105f84f9d62382b2c6d"
     },
     "skill": {
       "bytes": 5807,

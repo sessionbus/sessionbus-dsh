@@ -46,7 +46,7 @@ test("W-155 deliberate rc.3 re-baseline pins every projection and refuses any ot
   const baseline = source.split('\n').find(line => line.includes('assert.equal(toolsVersion, renderer.dshTools'));
   assert.ok(baseline);
   const refuse = new Function('assert', 'toolsVersion', 'renderer', baseline);
-  const renderer = JSON.parse(fs.readFileSync(path.join(__dirname, '.github/fixtures/model-renderer-0.2.0.json')));
+  const renderer = JSON.parse(fs.readFileSync(path.join(__dirname, '.github/fixtures/model-prefix-models.json')));
   assert.equal(renderer.dshTools, '0.2.2-rc.3');
   refuse(assert, renderer.dshTools, renderer);
   for (const version of ['0.2.1-alpha.3', '0.2.1-rc.2', '0.2.2-rc.2', '0.2.2-rc.4']) {

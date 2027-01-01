@@ -165,28 +165,21 @@
     "line": 15,
     "text": "const { renderToolsSdk, renderToolsSdkPy } = await import(pathToFileURL(native.resolve('@deepseek-ai/dsh-tool-executor-ptc')));",
     "class": "b",
-    "reason": "Unchanged historical declaration/skill fixture or supported synthetic product label; actual renderer import and rc.3 pin are current."
+    "reason": "Current rc.3 native renderer import for the pinned model-discovery projections."
   },
   {
     "path": ".github/scripts/prove-mode-controller.mjs",
-    "line": 64,
-    "text": "  const { prefix } = JSON.parse(fs.readFileSync(new URL('../fixtures/model-prefix-0.1.6.json', import.meta.url)));",
-    "class": "b",
-    "reason": "Unchanged historical declaration/skill fixture or supported synthetic product label; actual renderer import and rc.3 pin are current."
-  },
-  {
-    "path": ".github/scripts/prove-mode-controller.mjs",
-    "line": 70,
+    "line": 69,
     "text": "  for (const product of ['dsh', 'dashi', 'sessionbus-dsh']) {",
     "class": "b",
-    "reason": "Unchanged historical declaration/skill fixture or supported synthetic product label; actual renderer import and rc.3 pin are current."
+    "reason": "Supported synthetic product label in the current rc.3 projection proof."
   },
   {
     "path": ".github/scripts/prove-mode-controller.mjs",
-    "line": 90,
+    "line": 89,
     "text": "        typescript: renderToolsSdk(sdk), python: renderToolsSdkPy(sdk),",
     "class": "b",
-    "reason": "Unchanged historical declaration/skill fixture or supported synthetic product label; actual renderer import and rc.3 pin are current."
+    "reason": "Current rc.3 TypeScript and Python renderer calls."
   },
   {
     "path": ".github/scripts/prove-native-row-conflicts.mjs",

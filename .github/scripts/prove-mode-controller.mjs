@@ -60,13 +60,12 @@ async function check(name, run) {
   await run(); cases++;
   console.log('real Cordis ' + name + ': PASS');
 }
-await check('unchanged own bytes and explicitly pinned rc.3 renderer projections', async () => {
-  const { prefix } = JSON.parse(fs.readFileSync(new URL('../fixtures/model-prefix-0.1.6.json', import.meta.url)));
-  const renderer = JSON.parse(fs.readFileSync(new URL('../fixtures/model-renderer-0.2.0.json', import.meta.url)));
+await check('reviewed model-discovery prefix with pinned rc.3 renderer projections', async () => {
+  const renderer = JSON.parse(fs.readFileSync(new URL('../fixtures/model-prefix-models.json', import.meta.url)));
+  const { prefix } = renderer;
   assert.equal(toolsVersion, renderer.dshTools, `UNVERIFIED: ${toolsVersion} TypeScript/Python renderer; baseline is ${renderer.dshTools}, no fallback`);
   const ptc = JSON.parse(fs.readFileSync(native.resolve('@deepseek-ai/dsh-tool-executor-ptc/package.json')));
   assert.equal(`${ptc.name}@${ptc.version}`, renderer.producer);
-  Object.assign(prefix, renderer.prefix);
   for (const product of ['dsh', 'dashi', 'sessionbus-dsh']) {
     const ctx = new Context(), effects = [], captured = {};
     ctx.provide('systemPrompt', { tools() {} });
